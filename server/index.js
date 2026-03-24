@@ -72,7 +72,7 @@ app.get('/api/columns', (req, res) => {
   });
 });
 
-// POST /api/columns/reorder  (must be before /api/columns/:id)
+// PUT /api/columns/reorder  (must be before /api/columns/:id)
 app.put('/api/columns/reorder', (req, res) => {
   const { columnIds } = req.body;
   if (!Array.isArray(columnIds)) {
