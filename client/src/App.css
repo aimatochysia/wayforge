@@ -68,7 +68,7 @@ body {
 .board {
   display: flex;
   flex-direction: row;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 16px;
   padding: 24px;
   overflow-x: auto;
@@ -77,17 +77,30 @@ body {
 }
 
 /* ── Column ── */
-.column-wrapper { flex-shrink: 0; }
+.column-wrapper {
+  flex-shrink: 0;
+  /* initial width; the user can drag the resize handle to widen */
+  width: 280px;
+  min-width: 180px;
+  /* native browser resize – bottom-right corner handle */
+  resize: horizontal;
+  overflow: hidden;
+  /* propagate the stretched height down into .column */
+  display: flex;
+  flex-direction: column;
+}
 .column-dragging { opacity: 0.85; transform: rotate(2deg); }
 
 .column {
-  width: 280px;
+  /* fill the wrapper's width (set by resize) and its full height */
+  width: 100%;
+  flex: 1;
+  min-height: 0;
   background: #1e2235;
   border-radius: 10px;
   border: 1px solid #2d3148;
   display: flex;
   flex-direction: column;
-  max-height: calc(100vh - 100px);
 }
 
 .column-header {
