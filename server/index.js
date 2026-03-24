@@ -275,7 +275,7 @@ app.delete('/api/tasks/:id', (req, res) => {
 app.get('/api/export', (req, res) => {
   res.setHeader('Content-Disposition', 'attachment; filename="wayforge-board.json"');
   res.setHeader('Content-Type', 'application/json');
-  res.json(board);
+  res.send(JSON.stringify(board, null, 2));
 });
 
 app.post('/api/import', (req, res) => {
